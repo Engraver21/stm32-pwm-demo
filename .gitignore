@@ -1,0 +1,23 @@
+# 忽略编译生成的文件夹
+build/
+Debug/
+Release/
+
+# 忽略 STM32CubeMX 的备份文件
+*.bak
+
+# 忽略 VS Code 的个人配置 (尤其是包含绝对路径的文件)
+.vscode/
+# 如果你想保留 launch.json 方便别人调试，可以只忽略 settings.json，但建议全部忽略
+# .vscode/settings.json
+# .vscode/c_cpp_properties.json
+
+# 忽略系统临时文件
+.DS_Store
+*.swp
+
+# 忽略 CMake 缓存
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
