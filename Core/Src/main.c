@@ -121,8 +121,9 @@ int main(void)
   /* USER CODE BEGIN 2 */
   OLED_Init();       // OLED初始化
   uint16_t key = 0;
-  PWM_Set_Freq(5000);  // 根据按键值设置不同频率
-  open_close_mec(1); // 打开电机
+  open_close_mec(0); // 关闭电机
+  //PWM_Set_Freq(5000);  // 根据按键值设置不同频率
+  
 
   HAL_ADC_Start_DMA(&hadc1, (uint32_t*)adc_value, 2);
 
@@ -141,25 +142,20 @@ int main(void)
     Joystick_Process(); // 处理摇杆数据
     Calculate_Advanced_Info(); // 获取当前方向
     screen_control_show();// 屏幕控制显示
-    printf("x的状态%d\r\n",joy.x);
     key=key_scan(1);
+    static uint16_t temp=1;
     if (key != 0)
     {
-      printf("按下的键值%d\r\n",key);
-      /* code */
+      open_close_mec(1); // 打开电机
+      PWM_Set_Freq(5000*temp); 
+      printf("正在运行\r\n");
+      temp++;
+      printf("temp的值%d\r\n",temp);
+      if (temp>5)
+      {
+        temp=1;
+      }
     }
-    
-    // printf("y的状态%d\r\n",joy.y);
-    // if(joy.pressure)
-    // printf("已按压！！！\r\n");
-    // else
-    //  printf("未按压\r\n");
-    // current_direction = Get_Simple_Direction(); // 获取当前方向
-    // Calculate_Advanced_Info(); // 计算高级信息
-    // //printf("当前方向%s",current_direction==DIR_UP?"上\r\n":(current_direction==DIR_DOWN?"下\r\n":(current_direction==DIR_LEFT?"左\r\n":(current_direction==DIR_RIGHT?"右\r\n":"无\r\n"))));
-
-    // printf("推杆的力度%d\r\n",joy.strength);
-    // printf("推杆的角度%f\r\n",joy.angle);
   }
   /* USER CODE END 3 */
 }
